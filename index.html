@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>I社游戏启动后停在黑屏：按「最近改了什么」倒推的七步排查</title>
+<meta name="description" content="I社游戏启动后停在黑屏：按「最近改了什么」倒推的七步排查">
+<link rel="canonical" href="https://wailianbot1.github.io/illusionw-com/">
+<style>body{margin:0 auto;max-width:820px;padding:16px;background:#f6f8fb;color:#222;font-family:-apple-system,"PingFang SC","Microsoft YaHei",sans-serif;line-height:1.75}a{color:#1f5fbf}</style>
+</head>
+<body>
+<h1>I社游戏启动后停在黑屏：按「最近改了什么」倒推的七步排查</h1>
+<p>游戏昨天还好好的，今天一启动就停在黑屏，或者闪一下就退出。这种情况几乎都和「最近改了什么」有关：装了新插件、换了显卡驱动、更新了系统、移动了游戏文件夹。下面这套排查顺序，不依赖具体是哪一部作品，AI少女、甜心选择2、Room Girl 这类基于同类引擎的游戏都能照着做。</p>
+<h2>第一步：回想最近的改动</h2>
+<p>先写下来最近一周做过的事：新装了什么 MOD、更新了哪个插件、有没有更新显卡驱动、系统有没有自动升级、杀毒软件有没有隔离文件。问题往往就出在最后一次改动上。能回退的先回退一项，再测试。</p>
+<h2>第二步：用最干净的方式启动</h2>
+<p>把游戏目录里 BepInEx 下的 plugins 文件夹临时改名（比如改成 plugins_off），再启动。如果能进游戏，说明问题出在某个插件上，然后把插件一个个放回去，每放回一批测试一次，直到找出罪魁。改名比删除安全，随时可以改回来。</p>
+<h2>第三步：看日志</h2>
+<p>游戏目录里一般有输出日志文件（output_log.txt 或类似名字），插件框架也会在 BepInEx 目录里生成日志。打开日志，从最后往上翻，找「Error」「Exception」「Missing」这些字样。常见内容有缺少某个 dll、某个资源包读不到、版本不匹配。把关键的那一行记下来，比盲目重装有用得多。</p>
+<h2>第四步：检查运行库</h2>
+<p>游戏依赖 Visual C++ 运行库和 .NET 组件。如果是新装的系统，或者清理工具误删过，补装最新的运行库往往能解决「一启动就闪退」。</p>
+<h2>第五步：路径和权限</h2>
+<p>游戏路径里有中文或者特殊字符、目录放在需要管理员权限的位置，都会导致读写失败。把游戏放到短的英文路径下，再试一次。用管理员身份运行也可以排除权限问题。</p>
+<h2>第六步：显卡驱动和显示设置</h2>
+<p>驱动刚更新后出现黑屏，可以先回退驱动。启动器里把全屏改成窗口模式，把分辨率降到常用的 1920×1080，排除显示模式不兼容。有双显卡的笔记本，要确认游戏跑在独立显卡上。</p>
+<h2>第七步：杀毒软件</h2>
+<p>杀毒软件会把插件的 dll 误判为风险文件，悄悄隔离，结果游戏缺文件。查看隔离记录，把游戏目录加入信任，再恢复被隔离的文件。</p>
+<h2>排查时的两个习惯</h2>
+<p>一次只改一件事，改完马上测试；改之前把 UserData 备份一份，避免排查过程中把存档弄丢。以上办法只适用于电脑版，这些游戏没有手机版。更详细的分类可以对照 illusionw 的排查页面。</p>
+<h2>常见问答</h2>
+<p><strong>问：全部试过还是黑屏怎么办？</strong></p>
+<p>答：把日志里的关键报错行整理出来，再去查对应作品的问题记录，比重装整合包更有效。</p>
+<p><strong>问：重装会丢存档吗？</strong></p>
+<p>答：只要事先备份了 UserData 文件夹，重装不会影响玩家数据。</p>
+<p>---</p>
+<p>延伸阅读：<a href="https://illusionw.com/guide/troubleshooting.html?utm_source=github&amp;utm_medium=backlink&amp;utm_campaign=yx1215c">I社游戏黑屏、闪退、无法启动的排查方法</a>。资料汇总入口：<a href="https://illusiong.com">ILLUSION 资料整理</a>。</p>
+<p>声明：本文与 ILLUSION、ILLGAMES 无隶属关系，仅为玩家经验整理；相关游戏仅限 PC，无手机版；本文不提供也不链接任何第三方下载地址。</p>
+</body>
+</html>
